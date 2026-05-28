@@ -2,10 +2,10 @@ const heightInput = document.getElementById("height");
 const weightInput = document.getElementById("weight");
 const calculateBtn = document.getElementById("calculate-btn");
 const resultsDiv = document.getElementById("results");
-calculateBtn.addEventListener("submit", function(event) { // event is of submit type as button is inside a form not click type but click also worked for me
+calculateBtn.addEventListener("click", function(event) { // event is of submit type as button is inside a form not click type but click also worked for me
     event.preventDefault(); // Prevent form submission
-    const heightCm = parseFloat(heightInput.value); // if we had stored this value outside the eventListener function above then it would have taken the value only once when the page loads and not the updated value when the button is clicked so the value for that would have come out as NaN (empty string parsed to float gives NaN)
-    const weightKg = parseFloat(weightInput.value);
+    const heightCm = Number.parseFloat(heightInput.value); // if we had stored this value outside the eventListener function above then it would have taken the value only once when the page loads and not the updated value when the button is clicked so the value for that would have come out as NaN (empty string parsed to float gives NaN)
+    const weightKg = Number.parseFloat(weightInput.value);
     if (isNaN(heightCm) || isNaN(weightKg) || heightCm <= 0 || weightKg <= 0) {
         alert("Please enter valid positive numbers for height and weight.");
         return;
